@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fearless Study Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#b79cff">
+</head>
+<body>
+<div id="sparkles" aria-hidden="true"></div>
+<main>
+<header class="hero">
+<div class="tag">✨ fearless era ✨</div>
+<h1>FEARLESS<br><span>STUDY HUB</span></h1>
+<p>Beasiswa luar negeri dan skripsi, satu per satu, tanpa takut uwu 👟</p>
+<button class="aff" id="aff" onclick="affirm()">💌 semangat hari ini</button>
+</header>
+
+<nav>
+<button id="t-eng" class="on" onclick="tab('eng')">🎀 English</button>
+<button id="t-sk" onclick="tab('sk')">🩵 Skripsi</button>
+<button id="t-mu" onclick="tab('mu')">🎧 Musik</button>
+<button id="t-ai" onclick="tab('ai')">🤖 AI</button>
+<button id="t-tg" onclick="tab('tg')">✈️ Telegram</button>
+</nav>
+
+<section id="eng">
+<div class="card">
+<h2>🎀 Draft tulisan</h2>
+<label>Jenis tulisan</label>
+<select id="e-type"><option>Personal Statement</option><option>Motivation Letter</option><option>Study Plan</option><option>Research Proposal</option><option>Email to Professor</option><option>Contribution Essay</option></select>
+<label>Beasiswa / kampus tujuan</label>
+<input id="e-target" placeholder="mis. LPDP, Chevening, Fulbright, MEXT, DAAD">
+<label>Draft kamu (campur Indo-Inggris dulu juga boleh)</label>
+<textarea id="e-draft" placeholder="Tulis atau tempel draft di sini..."></textarea>
+<div class="row"><span id="e-count" class="tip">0 kata</span><button class="g" onclick="saveDraft()">💾 Simpan versi</button><button class="g" onclick="tgDraft()">✈️ Kirim ke Telegram</button><button class="g" onclick="tgShare()">↗ Bagikan</button></div>
+</div>
+<div class="card">
+<h2>⏳ Deadline beasiswa</h2>
+<div class="row"><input id="d-name" placeholder="Nama beasiswa (mis. LPDP batch 2)"><input id="d-date" type="date"><button class="b" onclick="addDl()">Tambah</button></div>
+<div id="d-list"></div>
+</div>
+<div class="card">
+<h2>🪄 Minta Claude review</h2>
+<p class="tip">Pilih jenis review, salin prompt, tempel ke chat Claude.</p>
+<div class="row"><button class="b" onclick="engPrompt('grammar')">Grammar</button><button class="b" onclick="engPrompt('score')">Nilai ala panel</button><button class="b" onclick="engPrompt('rewrite')">Rewrite</button></div>
+<pre id="e-out" class="hide"></pre><div class="row"><button id="e-copy" class="g hide" onclick="copyOut('e-out')">📋 Salin prompt</button><button id="e-ai" class="b hide" onclick="aiFrom('e-out')">🤖 Tanya AI langsung</button></div>
+</div>
+<div class="card">
+<h2>✅ Checklist esai beasiswa</h2>
+<ul class="tip"><li>Pembuka spesifik (momen nyata), bukan "Since I was a child..."</li><li>Tunjukkan dampak dengan angka atau hasil konkret</li><li>Hubungkan: pengalaman lalu, program yang dituju, kontribusi setelah lulus</li><li>Satu paragraf satu ide, kalimat aktif</li><li>Patuhi batas kata dan format dari pemberi beasiswa</li><li>Baca keras-keras, minta orang lain membaca</li></ul>
+</div>
+<div class="card"><h2>📚 Versi tersimpan</h2><div id="e-vers" class="tip">Belum ada.</div></div>
+</section>
+
+<section id="sk" class="hide">
+<div class="card">
+<h2>🩵 Info skripsi</h2>
+<label>Judul / topik</label><input id="s-title" placeholder="Judul sementara skripsi">
+<label>Link Overleaf</label><input id="s-ol" placeholder="https://www.overleaf.com/project/...">
+<div id="s-ol-link" class="tip"></div>
+</div>
+<div class="card">
+<h2>👟 Fearless meter</h2>
+<div class="bar"><i id="s-bar"></i><b id="s-shoe">👟</b></div>
+<div id="s-pct" class="tip"></div>
+<div id="s-ch"></div>
+</div>
+<div class="card">
+<h2>🔬 Notebook Colab</h2>
+<div class="row"><input id="c-name" placeholder="Nama (mis. preprocessing)"><input id="c-url" placeholder="Link Colab"><button class="b" onclick="addColab()">Tambah</button></div>
+<div id="s-colabs"></div>
+</div>
+<div class="card">
+<h2>📝 Catatan "sampai mana"</h2>
+<textarea id="s-log" style="min-height:80px" placeholder="Hari ini: selesai Bab 3, baseline akurasi 82%, besok tuning..."></textarea>
+<button class="b" onclick="addLog()">Simpan catatan</button><div id="s-logs"></div>
+</div>
+<div class="card">
+<h2>🗂️ Snapshot Overleaf</h2>
+<p class="tip">Tempel isi .tex sebagai backup manual, tersimpan dengan tanggal.</p>
+<textarea id="s-snap" placeholder="\section{Metodologi} ..."></textarea>
+<button class="b" onclick="addSnap()">Simpan snapshot</button><div id="s-snaps"></div>
+</div>
+<div class="card">
+<h2>💬 Tanya Claude soal skripsi</h2>
+<textarea id="s-q" style="min-height:80px" placeholder="mis. Gimana memilih metrik evaluasi untuk data imbalanced?"></textarea>
+<button class="b" onclick="skPrompt()">Buat prompt dengan konteks</button>
+<pre id="s-out" class="hide"></pre><div class="row"><button id="s-copy" class="g hide" onclick="copyOut('s-out')">📋 Salin prompt</button><button id="s-ai" class="b hide" onclick="aiFrom('s-out')">🤖 Tanya AI langsung</button></div>
+</div>
+<div class="card">
+<h2>☁️ Backup data</h2>
+<p class="tip">Data ada di browser ini saja. Ekspor berkala, lalu olah dengan <code>tools/progress_report.py</code>.</p>
+<div class="row"><button class="g" onclick="exportData()">Ekspor JSON</button><input type="file" id="imp" accept=".json" hidden onchange="importData(event)"><button class="g" onclick="document.getElementById('imp').click()">Impor JSON</button></div>
+</div>
+</section>
+
+<section id="mu" class="hide">
+<div class="card">
+<h2>🎧 LE SSERAFIM</h2>
+<p class="tip">Nyalakan musik sambil nulis. Kalau player kosong, buka langsung di Spotify.</p>
+<div id="sp-box"></div>
+<div class="row" style="margin-top:10px">
+<a class="b" href="https://open.spotify.com/artist/4SpbR6yFEvexJuaBpgAU5p" target="_blank" rel="noopener">Buka di Spotify</a>
+<a class="g" href="https://open.spotify.com/search/LE%20SSERAFIM" target="_blank" rel="noopener">Cari manual</a>
+</div>
+</div>
+<div class="card">
+<h2>⏰ Focus timer</h2>
+<div id="tm" class="tm">25:00</div>
+<div class="row"><button class="b" onclick="timer(25)">Fokus 25</button><button class="g" onclick="timer(5)">Istirahat 5</button><button class="g" onclick="timer(0)">Stop</button></div>
+</div>
+</section>
+<section id="ai" class="hide">
+<div class="card">
+<h2>🤖 AI langsung di web</h2>
+<p class="tip">Pakai API key Anthropic milikmu sendiri. Key tersimpan hanya di browser ini (tidak ikut ekspor, tidak masuk repo). Pasang batas pengeluaran di console Anthropic, jangan dipakai di komputer bersama.</p>
+<label>API key</label><input id="ai-key" type="password" placeholder="sk-ant-..." autocomplete="off">
+<label>Model</label><input id="ai-model" value="claude-sonnet-5-5">
+<button class="g" onclick="aiSaveCfg()">Simpan</button> <span id="ai-st" class="tip"></span>
+</div>
+<div class="card">
+<h2>💬 Tanya</h2>
+<textarea id="ai-q" placeholder="Tulis pertanyaan, atau tekan 'Tanya AI langsung' dari tab English / Skripsi"></textarea>
+<div class="row"><button class="b" onclick="aiAsk()">Kirim</button><button class="g" onclick="aiToTg()">✈️ Kirim jawaban ke Telegram</button></div>
+<pre id="ai-out" class="hide"></pre>
+</div>
+</section>
+
+<section id="tg" class="hide">
+<div class="card">
+<h2>✈️ Sambungkan Telegram</h2>
+<p class="tip">Draf dikirim sebagai file ke chat Telegram-mu sendiri lewat bot pribadi. Token disimpan hanya di browser ini, tidak ikut ekspor JSON dan tidak masuk repo.</p>
+<ol class="tip">
+<li>Di Telegram buka <b>@BotFather</b>, kirim <code>/newbot</code>, lalu salin token-nya.</li>
+<li>Buka bot barumu, tekan <b>Start</b>, kirim satu pesan apa saja.</li>
+<li>Tempel token di bawah, lalu tekan "Cari Chat ID otomatis".</li>
+</ol>
+<label>Bot token</label><input id="tg-token" type="password" placeholder="123456:ABC-DEF..." autocomplete="off">
+<label>Chat ID</label><input id="tg-chat" placeholder="angka, mis. 123456789">
+<div class="row"><button class="b" onclick="tgFind()">Cari Chat ID otomatis</button><button class="g" onclick="tgSaveCfg()">Simpan</button><button class="g" onclick="tgTest()">Tes kirim</button></div>
+<p id="tg-st" class="tip"></p>
+</div>
+<div class="card"><h2>🔒 Catatan keamanan</h2>
+<ul class="tip"><li>Pakai bot khusus untuk ini saja.</li><li>Jangan pakai di komputer umum atau bersama.</li><li>Kalau token bocor, kirim <code>/revoke</code> ke BotFather.</li><li>Chat Telegram biasa tidak terenkripsi end-to-end.</li></ul></div>
+</section>
+<footer>made with 🩵 for future scholars · fan-made, tidak berafiliasi dengan LE SSERAFIM atau Spotify</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

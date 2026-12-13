@@ -1,0 +1,7 @@
+# data pribadi: jangan di-commit ke repo publik
+studyhub-backup.json
+REPORT.md
+*.tex
+*.aux
+*.log
+.DS_Store
